@@ -182,6 +182,7 @@ func sendLegacyTx(name, password string, testnet bool, amount int, dest string) 
 
 	log.Println("Sending legacy transaction")
 	// core = false per ora: l'idea è usare sempre btcCore e ricadere su mempool in caso di problemi.
+	// IMPLEMNTAZIONE FUTURA: usare btcCore e fallback su mempool, per ora btcCore impiega troppo tempo per eseguire la scansione dell'UTXO set.
 	// Non specifico sourceAddr: il wallet usa tutti gli address disponibili.
 	tx, err := w.SendLegacyTx(amount, false, dest)
 	if err != nil {

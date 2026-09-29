@@ -195,6 +195,7 @@ func (tx *Tx) copyForSigning(inputIndex int, prevScriptPubKey []byte) Tx {
 }
 
 // LegacySigHash genera l'hash da firmare (pre-BIP143)
+// hash(SighashType || serialized)
 func (tx *Tx) LegacySigHash(inputIndex int, prevScriptPubKey []byte, sighashType uint32) []byte {
 	copyTx := tx.copyForSigning(inputIndex, prevScriptPubKey)
 	serialized := copyTx.Serialize()
